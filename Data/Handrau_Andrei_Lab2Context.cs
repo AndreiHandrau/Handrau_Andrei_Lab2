@@ -15,5 +15,6 @@ namespace Handrau_Andrei_Lab2.Data
         }
 
         public DbSet<Handrau_Andrei_Lab2.Models.Book> Book { get; set; } = default!;
+        public DbSet<Handrau_Andrei_Lab2.Models.Publisher> Publisher { get; set; } = default!;
     }
 }

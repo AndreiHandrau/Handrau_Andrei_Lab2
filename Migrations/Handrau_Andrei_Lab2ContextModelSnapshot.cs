@@ -37,6 +37,9 @@ namespace Handrau_Andrei_Lab2.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(6,2)s");
 
+                    b.Property<int?>("PublisherID")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("PublishingDate")
                         .HasColumnType("datetime2");
 
@@ -46,7 +49,40 @@ namespace Handrau_Andrei_Lab2.Migrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("PublisherID");
+
                     b.ToTable("Book");
+                });
+
+            modelBuilder.Entity("Handrau_Andrei_Lab2.Models.Publisher", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("PublisherName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Publisher");
+                });
+
+            modelBuilder.Entity("Handrau_Andrei_Lab2.Models.Book", b =>
+                {
+                    b.HasOne("Handrau_Andrei_Lab2.Models.Publisher", "Publisher")
+                        .WithMany("Books")
+                        .HasForeignKey("PublisherID");
+
+                    b.Navigation("Publisher");
+                });
+
+            modelBuilder.Entity("Handrau_Andrei_Lab2.Models.Publisher", b =>
+                {
+                    b.Navigation("Books");
                 });
 #pragma warning restore 612, 618
         }
