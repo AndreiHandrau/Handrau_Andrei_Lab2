@@ -1,12 +1,18 @@
-﻿namespace Handrau_Andrei_Lab2.Models
+﻿using Humanizer;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Handrau_Andrei_Lab2.Models
 {
     public class Book
     {
         public int ID { get; set; }
-        public string Title { get; set; }
 
+        [Display(Name = "Book Title")]
+        public string Title { get; set; }
         public string Author { get; set; }
 
+        [Column(TypeName = "decimal(6,2)s")]
         public decimal Price { get; set; }
     }
 }
