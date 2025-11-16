@@ -31,7 +31,8 @@ namespace Handrau_Andrei_Lab2.Pages.Books
             }
 
             var book =  await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
-            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName")
+            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
+            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "AuthorName");
             if (book == null)
             {
                 return NotFound();
