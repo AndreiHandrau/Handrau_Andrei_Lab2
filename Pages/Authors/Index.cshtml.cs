@@ -23,7 +23,10 @@ namespace Handrau_Andrei_Lab2.Pages.Authors
 
         public async Task OnGetAsync()
         {
-            Author = await _context.Author.ToListAsync();
+            Author = await _context.Author
+        .OrderBy(a => a.LastName)
+        .ThenBy(a => a.FirstName)
+        .ToListAsync();
         }
     }
 }

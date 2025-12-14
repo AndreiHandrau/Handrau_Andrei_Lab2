@@ -19,30 +19,48 @@ namespace Handrau_Andrei_Lab2.Pages.Books
             _context = context;
         }
 
-        public IList<Book> Book { get;set; } = default!;
+        public IList<Book> Book { get; set; } = default!;
         public BookData BookD { get; set; }
         public int BookID { get; set; }
         public int CategoryID { get; set; }
-        public async Task OnGetAsync(int? id, int? categoryID)
+        public string TitleSort { get; set; }
+        public string AuthorSort { get; set; }
+        public string CurrentFilter { get; set; }
+
+        public async Task OnGetAsync(string sortOrder, string searchString)
         {
+
+            TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
+            AuthorSort = sortOrder == "author" ? "author_desc" : "author";
+            CurrentFilter = searchString;
+
             BookD = new BookData();
 
             BookD.Books = await _context.Book
-            .Include(b => b.Publisher)
-            .Include(b => b.BookCategories)
-            .ThenInclude(b => b.Category)
-            .AsNoTracking()
-            .OrderBy(b => b.Title)
-            .ToListAsync();
-            if (id != null)
-            {
-                BookID = id.Value;
-                Book book = BookD.Books
-                .Where(i => i.ID == id.Value).Single();
-                BookD.Categories = book.BookCategories.Select(s => s.Category);
-            }
-        }
+                .Include(b => b.Author)
+                .Include(b => b.Publisher)
+                .Include(b => b.BookCategories)
+                .ThenInclude(b => b.Category)
+                .AsNoTracking()
+                .ToListAsync();
 
-       
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                BookD.Books = BookD.Books.Where(b =>
+                    b.Title.Contains(searchString) ||
+                    b.Author.FirstName.Contains(searchString) ||
+                    b.Author.LastName.Contains(searchString));
+            }
+
+            BookD.Books = sortOrder switch
+            {
+                "title_desc" => BookD.Books.OrderByDescending(b => b.Title),
+                "author" => BookD.Books.OrderBy(b => b.Author.FullName),
+                "author_desc" => BookD.Books.OrderByDescending(b => b.Author.FullName),
+                _ => BookD.Books.OrderBy(b => b.Title)
+            };
+
+
+        }
     }
 }

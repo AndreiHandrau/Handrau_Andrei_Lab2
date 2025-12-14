@@ -10,14 +10,30 @@
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+<form method="get">
+    <p>
+        Find by title or author:
+        <input type="text" name="searchString" value="@Model.CurrentFilter" />
+        <input type="submit" value="Search" class="btn btn-primary" />
+        <a asp-page="./Index">Back to full list.</a>
+    </p>
+</form>
 <table class="table">
     <thead>
+    <th>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort">Title</a>
+    </th>
+    <th>Price</th>
+    <th>Date</th>
+    <th>
+        <a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort">Author</a>
+    </th>
         <tr>
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Title)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Author.AuthorName)
+                @Html.DisplayNameFor(model => model.Book[0].Author.FullName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Price)
@@ -48,7 +64,7 @@
                 @Html.DisplayFor(modelItem => item.Title)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Author.AuthorName)
+                @Html.DisplayFor(modelItem => item.Author.FullName)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Price)

@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Handrau_Andrei_Lab2.Data;
 using Handrau_Andrei_Lab2.Models;
+using Handrau_Andrei_Lab2.Models.ViewModels;
+using System.Security.Policy;
 
 namespace Handrau_Andrei_Lab2.Pages.Publishers
 {
@@ -19,11 +21,26 @@ namespace Handrau_Andrei_Lab2.Pages.Publishers
             _context = context;
         }
 
-        public IList<Publisher> Publisher { get;set; } = default!;
+        public PublisherIndexData PublisherData { get; set; }
+        public int PublisherID { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id)
         {
-            Publisher = await _context.Publisher.ToListAsync();
+            PublisherData = new PublisherIndexData();
+
+            PublisherData.Publishers = await _context.Publisher
+                .Include(p => p.Books)
+                .ThenInclude(b => b.Author)
+                .OrderBy(p => p.PublisherName)
+            .ToListAsync();
+
+            if (id != null)
+            {
+                PublisherID = id.Value;
+                PublisherData.Books = PublisherData.Publishers
+                    .Single(p => p.ID == id)
+                    .Books;
+            }
         }
     }
 }
